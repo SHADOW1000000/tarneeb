@@ -1,7 +1,6 @@
 package tarneeb.domain
 
 import tarneeb.domain.model.*
-
 import kotlin.random.Random
 import kotlin.test.*
 

@@ -21,3 +21,7 @@ class CompleteRoundUseCase(private val repository: MatchRepository) {
         }
     }
 }
+
+class DoubleUseCase { operator fun invoke(round: Round, seat: Int) = round.double(seat) }
+class RedoubleUseCase { operator fun invoke(round: Round, seat: Int) = round.redouble(seat) }
+class DeclineDoubleUseCase { operator fun invoke(round: Round, seat: Int) = round.declineDouble(seat) }

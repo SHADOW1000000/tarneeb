@@ -1,2 +1,3 @@
-Presentation layer: screens, ViewModels, UI state. Depends on domain (use cases) and data (wiring only).
-Add the Android app module (Compose) and the iOS app here later.
+Presentation layer: ViewModels, UI state and the Compose Multiplatform screens (ui package).
+Depends on domain (use cases) and data (wiring only). Domain stays pure.
+The Android app (androidApp) and the desktop app (desktopApp) only host App() from here.
