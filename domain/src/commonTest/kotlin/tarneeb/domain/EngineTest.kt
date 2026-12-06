@@ -30,7 +30,7 @@ class EngineTest {
         assertTrue(h.all { it.size == 13 })
     }
 
-    private fun round(dealer: Int = 3) = Round(Deck.deal(Random(7)), dealer)
+    private fun round(dealer: Int = 3) = Round(Deck.deal(Random(7)), dealer, dakekRules = false)
 
     @Test fun allPassIsRedeal() {
         val r = round()
@@ -99,7 +99,7 @@ class EngineTest {
             (2..14).map { Card(Suit.SPADES, it) },
             (2..13).map { Card(Suit.CLUBS, it) } + Card(Suit.DIAMONDS, 14),
         )
-        val r = Round(hands, 3)
+        val r = Round(hands, 3, dakekRules = false)
         r.bid(0, b(1, Strain.SPADES)); r.pass(1); r.pass(2); r.pass(3); r.declineDouble(1); r.declineDouble(3)
         r.play(0, Card(Suit.CLUBS, 14))
         assertEquals(13, r.legalCards(1).size) // no clubs: any card is legal, trump not forced
@@ -168,6 +168,7 @@ class EngineTest {
                                 if (rnd.nextBoolean()) r.redouble(r.turn) else r.declineDouble(r.turn)
                             else -> if (rnd.nextInt(4) == 0) r.double(r.turn) else r.declineDouble(r.turn)
                         }
+                        Phase.REVEAL -> if (rnd.nextBoolean()) r.skipReveal(r.turn) else r.reveal(r.turn, Suit.entries.shuffled(rnd).take(r.revealAllowed).toSet())
                         Phase.PLAYING -> r.play(r.turn, r.legalCards(r.turn).random(rnd))
                         else -> error("unreachable")
                     }

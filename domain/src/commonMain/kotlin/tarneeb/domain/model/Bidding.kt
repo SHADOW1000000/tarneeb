@@ -18,6 +18,14 @@ data class Bid(val level: Int, val strain: Strain) : Comparable<Bid> {
     override fun toString() = (if (isKabout) "Kabout" else "$level") + " " + strain
 }
 
-enum class Phase { BIDDING, DOUBLING, PLAYING, FINISHED, REDEAL }
+enum class Phase { BIDDING, REVEAL, DOUBLING, PLAYING, FINISHED, REDEAL }
 
 class IllegalMoveException(message: String) : Exception(message)
+
+/** What a player says when passing: nothing, "Helper" (I have help for you) or "Just in". */
+/**
+ * What a player says instead of a plain pass while the partner holds the call.
+ * HELPER: 3+ cards of the called suit including a master. JUST_IN_HELPER: exactly 2 cards, one of them a master.
+ * JUST_IN: exactly 2 cards with no master, or a single master card. NONE: a plain pass.
+ */
+enum class PassSignal { NONE, HELPER, JUST_IN, JUST_IN_HELPER, FIRST_HELPER }

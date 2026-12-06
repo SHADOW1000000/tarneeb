@@ -33,7 +33,7 @@ class BotTest {
 
     @Test fun botFollowsSuitWhenPlaying() {
         val bot = SimpleBot(Random(2))
-        val r = Round(Deck.deal(Random(3)), 3)
+        val r = Round(Deck.deal(Random(3)), 3, dakekRules = false)
         // force a bid and start play
         r.bid(0, Bid(1, Strain.SPADES)); r.pass(1); r.pass(2); r.pass(3)
         r.declineDouble(1); r.declineDouble(3)

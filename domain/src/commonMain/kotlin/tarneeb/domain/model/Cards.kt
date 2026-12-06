@@ -24,3 +24,10 @@ object Deck {
 /** Seats 0..3 go clockwise. Teams: seats 0 and 2 are team 0, seats 1 and 3 are team 1. */
 fun teamOf(seat: Int) = seat % 2
 fun nextSeat(seat: Int) = (seat + 1) % 4
+
+/** Display order of the human hand: spades, hearts, diamonds, clubs; high to low inside each suit. */
+object HandOrder {
+    private val suitOrder = listOf(Suit.SPADES, Suit.HEARTS, Suit.CLUBS, Suit.DIAMONDS)
+    fun sorted(hand: List<Card>): List<Card> =
+        hand.sortedWith(compareBy<Card>({ suitOrder.indexOf(it.suit) }, { -it.rank }))
+}
