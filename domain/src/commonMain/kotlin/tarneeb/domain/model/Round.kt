@@ -104,15 +104,16 @@ class Round(hands: List<List<Card>>, val dealer: Int, val dakekRules: Boolean = 
             .filter { (highBid == null || it > highBid!!) && allowedByDakek(seat, it) }
 
     /**
-     * Dakek restrictions. Opponents of a Red Dakek player must call 5 Suns, or any 6 (any suit or Suns), or Kabout.
-     * Opponents of a Dakek Zero player may only call Kabout. The partner of a Dakek player may call
-     * normally but only from level 2 (8 tricks) up.
+     * Dakek restrictions. Opponents of a Red Dakek player must call 5 Suns, or any 6 (any suit or Suns), or Kabout,
+     * until the Red Dakek seat's own side calls 2 or higher - from that call on the block is lifted for the rest of the
+     * auction and those opponents bid normally (his 6 Dec rule). Opponents of a Dakek Zero player may only call
+     * Kabout. The partner of a Dakek player may call normally but only from level 2 (8 tricks) up.
      */
     fun allowedByDakek(seat: Int, bid: Bid): Boolean {
         for (o in 0..3) {
             if (teamOf(o) == teamOf(seat)) continue
             when (dakek[o]) {
-                DakekLevel.RED -> if (!(bid.level >= 6 || (bid.strain == Strain.SANS && bid.level == 5))) return false
+                DakekLevel.RED -> if (!redBlockLifted(o) && !(bid.level >= 6 || (bid.strain == Strain.SANS && bid.level == 5))) return false
                 DakekLevel.ZERO -> if (!bid.isKabout) return false
                 else -> {}
             }
@@ -123,6 +124,12 @@ class Round(hands: List<List<Card>>, val dealer: Int, val dakekRules: Boolean = 
         if ((dakek[p] == DakekLevel.RED || dakek[p] == DakekLevel.ZERO) && bid.level < 2) return false
         return true
     }
+
+    /**
+     * The Red Dakek block on its opponents lifts for good once the red seat or its partner has called 2 or higher.
+     */
+    private fun redBlockLifted(redSeat: Int): Boolean =
+        (calls[redSeat]?.level ?: 0) >= 2 || (calls[(redSeat + 2) % 4]?.level ?: 0) >= 2
 
     /**
      * Doubles the current call during the auction. His rule (6:25): the press always works - no gate on the turn, on

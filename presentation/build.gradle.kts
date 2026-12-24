@@ -9,10 +9,17 @@ plugins {
 
 kotlin {
     jvm()
+    wasmJs { browser() }
     androidTarget {
         compilerOptions { jvmTarget.set(JvmTarget.JVM_11) }
     }
-    iosX64(); iosArm64(); iosSimulatorArm64()   // built only on a Mac
+    // The iOS app links this module as a static framework named Tarneeb (see iosApp/iosApp.xcodeproj).
+    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "Tarneeb"
+            isStatic = true
+        }
+    }
     sourceSets {
         commonMain.dependencies {
             implementation(project(":domain"))

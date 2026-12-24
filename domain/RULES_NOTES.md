@@ -91,3 +91,8 @@ Points: A=4, K=3, Q=2, J=1 (whole 13-card hand).
     levelFor. If that level is 0, or the resulting call does not beat the current high call, the partner PASSES. It never
     climbs a level just to stay in the auction. FIRST HELPER keeps its own suit choice (the suit the human's hand asks
     for, firstHelperSuit) and applies the same level rule to the partner's hand in that suit.
+31. The RED Dakek block lifts (his 6 Dec rule). While a RED seat (1-3 points) sits on the opponents' side, our side may
+    only call 5 SUN or 6 and up, and the red seat's partner may call from 2 up but never 1. The block lifts for the rest
+    of the auction the moment the red seat or its partner calls 2 or higher: from then on its opponents bid normally
+    (2 in a higher suit than the table's call, 3, 4, and so on). A 1-level call from the red side does not lift it. The
+    red seat itself is never restricted, JUST DAKEK stays information only, and Dakek Zero is untouched (13 only).
